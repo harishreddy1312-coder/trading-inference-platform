@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: trading
+data:
+  KAFKA_BOOTSTRAP_SERVERS: "kafka.trading.svc.cluster.local:9092"
+  KAFKA_TICKS_TOPIC: "market.ticks"
+  KAFKA_SIGNALS_TOPIC: "trading.signals"
+  REDIS_URL: "redis://redis.trading.svc.cluster.local:6379/0"
+  INFERENCE_API_URL: "http://inference-api.trading.svc.cluster.local:8000"
+  LOG_LEVEL: "INFO"
+  MODEL_PATH: "/app/models/model.joblib"

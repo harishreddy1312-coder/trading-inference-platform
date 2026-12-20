@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: market-data-producer
+  namespace: trading
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: market-data-producer } }
+  template:
+    metadata: { labels: { app: market-data-producer } }
+    spec:
+      containers:
+        - name: producer
+          image: localhost:5000/tradinginferenceplatform-market_data_producer:latest
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: platform-config } }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: market-data-consumer
+  namespace: trading
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: market-data-consumer } }
+  template:
+    metadata: { labels: { app: market-data-consumer } }
+    spec:
+      containers:
+        - name: consumer
+          image: localhost:5000/tradinginferenceplatform-market_data_consumer:latest
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: platform-config } }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fix-gateway
+  namespace: trading
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: fix-gateway } }
+  template:
+    metadata: { labels: { app: fix-gateway } }
+    spec:
+      containers:
+        - name: fix
+          image: localhost:5000/tradinginferenceplatform-fix_gateway:latest
+          imagePullPolicy: IfNotPresent
+          envFrom: [{ configMapRef: { name: platform-config } }]
