@@ -12,3 +12,6 @@ __pycache__/
 # Personal file - do not commit
 Trading Inference Platform
 
+
+# IDE settings
+.vscode/
